@@ -1,9 +1,13 @@
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 
 const app = express();
 
 app.use(cors());
+
+/* Serve frontend files */
+app.use(express.static(path.join(__dirname, "../client")));
 
 const recipes = [
 
@@ -100,6 +104,7 @@ const recipes = [
 
 ];
 
+/* Search API */
 app.get("/search", (req, res) => {
 
   let ingredients =
@@ -118,6 +123,16 @@ app.get("/search", (req, res) => {
   res.json(result);
 });
 
-app.listen(5000, () => {
-  console.log("Server running on port 5000");
+/* Open Homepage */
+app.get("/", (req, res) => {
+  res.sendFile(
+    path.join(__dirname, "../client/index.html")
+  );
+});
+
+/* Render deployment port */
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
