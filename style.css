@@ -1,0 +1,158 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+}
+
+/* HERO SECTION */
+.hero {
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  background:
+  linear-gradient(rgba(0,0,0,0.7),
+  rgba(0,0,0,0.7)),
+  url('https://i.pinimg.com/originals/fa/e9/aa/fae9aa88452a6d1c1459526098ee13dc.jpg');
+
+  background-size: cover;
+  background-position: center;
+
+  color: white;
+
+  position: relative;
+}
+
+/* TOP TITLE */
+.top-title {
+  position: absolute;
+  top: 20px;
+
+  font-size: 38px;
+  font-weight: bold;
+
+  width: 100%;
+  text-align: center;
+}
+
+/* MAIN HEADING */
+.hero h1 {
+  font-size: 60px;
+  margin-bottom: 10px;
+}
+
+/* SUBTEXT */
+.hero p {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+/* INPUT BOX */
+input {
+  padding: 12px;
+  width: 320px;
+
+  border-radius: 5px;
+  border: none;
+
+  font-size: 16px;
+}
+
+/* BUTTON */
+button {
+  margin-top: 20px;
+
+  padding: 12px 25px;
+
+  background: #28a745;
+  color: white;
+
+  border: none;
+  border-radius: 5px;
+
+  font-size: 18px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: green;
+}
+
+/* RESULTS SECTION */
+#results {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 30px;
+  background: #f5f5f5;
+}
+
+/* RECIPE CARDS */
+.card {
+  width: 250px;
+  margin: 20px;
+  padding: 10px;
+
+  border-radius: 10px;
+  box-shadow: 0 0 10px gray;
+
+  background: white;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+
+  border-radius: 10px;
+}
+
+/* RECIPE DETAILS PAGE */
+.recipe-details {
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+.details-card {
+  width: 600px;
+
+  background: white;
+
+  padding: 20px;
+
+  border-radius: 10px;
+
+  box-shadow: 0 0 10px gray;
+}
+
+.details-card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.details-card h1 {
+  margin-top: 20px;
+}
+
+.details-card ol {
+  padding-left: 20px;
+}
+
+.details-card li {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
