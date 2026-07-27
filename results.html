@@ -1,19 +1,52 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Recipe Results</title>
-  <link rel="stylesheet" href="style.css">
-</head>
+let recipesData = [];
 
-<body>
+async function loadRecipes() {
+    try {
+        let ingredients = localStorage.getItem("ingredients");
 
-<h1 style="text-align:center; margin-top:20px;">
-  Recipe Results
-</h1>
+        console.log("Ingredients:", ingredients);
 
-<div id="results"></div>
+        let res = await fetch(`/search?ingredients=${encodeURIComponent(ingredients)}`);
 
-<script src="results.js"></script>
+        console.log("Response Status:", res.status);
 
-</body>
-</html>
+        let data = await res.json();
+
+        console.log("Recipes:", data);
+
+        recipesData = data;
+
+        let output = "";
+
+        if (!data || data.length === 0) {
+            output = "<h2>No recipes found.</h2>";
+        } else {
+            data.forEach((recipe, index) => {
+                output += `
+                    <div class="card" onclick="openRecipe(${index})">
+                        <img src="${recipe.image}" width="250">
+                        <h3>${recipe.name}</h3>
+                        <p>Cooking Time: ${recipe.time} mins</p>
+                    </div>
+                `;
+            });
+        }
+
+        document.getElementById("results").innerHTML = output;
+
+    } catch (err) {
+        console.error(err);
+        document.getElementById("results").innerHTML =
+            "<h2>Error loading recipes.</h2>";
+    }
+}
+
+function openRecipe(index) {
+    localStorage.setItem(
+        "selectedRecipe",
+        JSON.stringify(recipesData[index])
+    );
+    window.location.href = "recipe.html";
+}
+
+loadRecipes();
